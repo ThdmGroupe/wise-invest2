@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wise Invest | Excellence en Épargne Digitale</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Inter,system-ui,sans-serif}
+html{scroll-behavior:smooth}
+body{background:#050505;color:#fff;overflow-x:hidden;transition:.4s}
+body.light{background:#f4f6f8;color:#111;--glass:rgba(0,0,0,.05);}
+
+:root{--green:#18d26b;--glass:rgba(255,255,255,.08);--glass-hover:rgba(255,255,255,.12);}
+
+@keyframes gradient{0%{background-position:0%}50%{background-position:100%}100%{background-position:0%}}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(24,210,107,.6)}70%{box-shadow:0 0 0 25px rgba(24,210,107,0)}100%{box-shadow:0 0 0 0 rgba(24,210,107,0)}}
+@keyframes slideUp { from { transform: translateY(100px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+header{position:fixed;top:0;width:100%;display:flex;align-items:center;justify-content:space-between;padding:12px 25px;background:rgba(0,0,0,.6);backdrop-filter:blur(10px);z-index:1000;}
+header img{height:45px;}
+.toggle{padding:8px 16px;border-radius:30px;background:var(--glass);cursor:pointer;backdrop-filter:blur(10px);transition:.3s;}
+
+.hero{min-height:95vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:120px 15px;background:linear-gradient(135deg,#0b5c25,#18d26b,#0b5c25);background-size:300% 300%;animation:gradient 12s infinite;}
+.hero h1{font-size:3.2rem;margin-bottom:20px;line-height:1.2;max-width:900px}
+.hero p{font-size:1.3rem;opacity:.95;max-width:750px;margin:0 auto 30px}
+.stats{display:flex;justify-content:center;gap:25px;margin:30px 0;flex-wrap:wrap;}
+.stat{background:var(--glass);padding:20px 35px;border-radius:18px;backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,0.1)}
+.stat span{font-size:2.2rem;color:#ffffff;font-weight:700}
+.stat p{font-size:0.85rem;margin:5px 0 0;opacity:0.8}
+
+.cta{display:inline-flex;align-items:center;gap:10px;margin-top:20px;padding:18px 50px;border-radius:50px;background:#000;color:var(--green);border:2px solid var(--green);font-weight:700;font-size:1.1rem;animation:pulse 2.5s infinite;transition:.4s;text-decoration:none;}
+.cta:hover{background:var(--green);color:#000;transform:scale(1.05)}
+
+section{padding:100px 15px;text-align:center}
+.title{font-size:2.5rem;color:var(--green);margin-bottom:15px}
+.subtitle{font-size:1.1rem;opacity:0.7;margin-bottom:50px;max-width:600px;margin-left:auto;margin-right:auto}
+
+.grid{max-width:1100px;margin:auto;display:grid;gap:25px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));}
+.card{background:var(--glass);backdrop-filter:blur(14px);padding:40px 30px;border-radius:24px;opacity:0;transform:translateY(30px);transition:.5s;display:flex;flex-direction:column;align-items:center;gap:15px;text-align:center;border:1px solid rgba(255,255,255,0.05)}
+.card.show{opacity:1;transform:none}
+.card i{font-size:2.5rem;color:var(--green);margin-bottom:10px}
+
+.referral-mini { max-width: 1000px; margin: 0 auto; background: var(--glass); border: 1px solid rgba(24, 210, 107, 0.3); padding: 20px 35px; border-radius: 60px; display: flex; align-items: center; justify-content: space-between; gap: 30px; transition: 0.3s; }
+.referral-text { font-size: 0.95rem; color: rgba(255, 255, 255, 0.9); line-height: 1.5; text-align: left; display: flex; align-items: center; }
+.referral-actions { display: flex; gap: 12px; align-items: center; flex-shrink: 0; }
+.share-label { font-size: 0.8rem; opacity: 0.6; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
+
+.share-btn { width: 42px; height: 42px; border-radius: 50%; display: flex; align-items: center; justify-content: center; text-decoration: none; color: #fff; font-size: 1.1rem; transition: 0.3s; background: rgba(255,255,255,0.1); }
+.share-btn.wa { background: #25D366; color: white; }
+.share-btn.mail { background: var(--green); color: #000; }
+.share-btn:hover { transform: translateY(-3px); box-shadow: 0 5px 15px rgba(24, 210, 107, 0.2); }
+
+details { background: var(--glass); border-radius: 15px; margin-bottom: 10px; text-align: left; max-width: 800px; margin-left: auto; margin-right: auto; }
+summary { padding: 20px; cursor: pointer; font-weight: 700; color: var(--green); list-style: none; display: flex; justify-content: space-between; align-items: center; }
+summary::after { content: '+'; font-size: 1.5rem; }
+details[open] summary::after { content: '-'; }
+.faq-content { padding: 0 20px 20px; opacity: 0.9; line-height: 1.6; }
+
+.form-container{max-width:550px;margin:auto;background:var(--glass);padding:45px;border-radius:28px;backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,0.1)}
+.form-container label{display:block;text-align:left;margin-bottom:8px;font-size:0.9rem;font-weight:600;opacity:0.9; margin-top: 10px;}
+input,select,button{width:100%;padding:16px;border-radius:50px;border:none;font-size:1rem;margin-bottom:15px}
+input,select{background:rgba(0,0,0,0.4);color:#fff;border:1px solid rgba(255,255,255,0.1)}
+input:focus,select:focus{border-color:var(--green);outline:none;background:rgba(0,0,0,0.6)}
+button{background:var(--green);color:#000;font-weight:800;cursor:pointer;transition:.3s;text-transform:uppercase;letter-spacing:1px; margin-top: 20px;}
+button:hover{transform:scale(1.02);box-shadow:0 10px 20px rgba(24,210,107,0.3)}
+
+.input-icon{position:relative;}
+.input-icon i{position:absolute;left:20px;top:24px;color:var(--green);pointer-events:none;}
+.input-icon input{padding-left:50px}
+
+.assistance-card {max-width: 450px; margin: 40px auto; padding: 30px; background: var(--glass); border-radius: 25px; border: 1px solid var(--green); display: flex; flex-direction: column; align-items: center; gap: 15px;}
+.phone-btn {font-size: 1.8rem; color: #fff; text-decoration: none; font-weight: 800; transition: 0.3s; margin-bottom: 0;}
+.phone-btn:hover {color: var(--green); transform: scale(1.05);}
+
+/* STYLE SOCIAL PROOF */
+#social-proof-box {position:fixed;bottom:20px;left:20px;background:rgba(10,10,10,0.98);border:1px solid var(--green);padding:15px;border-radius:15px;z-index:9999;display:none;align-items:center;gap:15px;box-shadow:0 15px 35px rgba(0,0,0,0.8);animation:slideUp 0.5s ease-out;width:360px; transition: opacity 0.5s, transform 0.5s;}
+#proof-avatar {width:45px; height:45px; border-radius:50%; display:flex; align-items:center; justify-content:center; flex-shrink:0; font-weight:bold; color:#000;}
+.proof-content {flex:1;}
+#proof-text {font-size:13px; font-weight:600; display:block; line-height:1.4; color:#fff;}
+#proof-sub {font-size:11px; color:var(--green); margin-top:2px; display:flex; justify-content: space-between;}
+
+#chartContainer{margin-top:30px;width:100%;height:320px;background:rgba(0,0,0,0.2);border-radius:24px;padding:25px;border:1px solid rgba(255,255,255,0.05);}
+footer{padding:50px 25px;background:#000;color:#777;font-size:.9rem;text-align:center;border-top:1px solid #111}
+
+@media(max-width:992px){ 
+    .hero h1{font-size:2.2rem} 
+    .referral-mini { flex-direction: column; border-radius: 25px; text-align: center; padding: 30px; gap: 20px; }
+    .referral-text { text-align: center; }
+    #social-proof-box { width: calc(100% - 40px); bottom: 10px; left: 20px; }
+}
+</style>
+</head>
+<body>
+
+<header>
+    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='50' fill='%2318d26b'/%3E%3Ctext x='50%' y='55%' font-size='40' text-anchor='middle' fill='white' font-family='Arial' dy='.3em'%3EWI%3C/text%3E%3C/svg%3E" alt="Logo Wise Invest">
+    <div class="toggle" onclick="document.body.classList.toggle('light')">🌙 / ☀️</div>
+</header>
+
+<div id="social-proof-box">
+    <div id="proof-avatar" style="background: var(--green);">
+        <i class="fas fa-user"></i>
+    </div>
+    <div class="proof-content">
+        <span id="proof-text">Chargement...</span>
+        <div id="proof-sub">
+            <span><i class="fas fa-check-circle"></i> Vérifié</span>
+            <span id="proof-time">À l'instant</span>
+        </div>
+    </div>
+</div>
+
+<section class="hero">
+    <div>
+        <h1>Faites passer votre épargne dans une nouvelle dimension</h1>
+        <p>Wise Invest : La banque digitale qui fait fructifier votre épargne.</p>
+        <div class="stats">
+            <div class="stat"><span id="rate">0</span>%/an<p>Taux Net Garanti</p></div>
+            <div class="stat"><span id="bonus">0</span>€ offerts<p>Prime de Bienvenue</p></div>
+        </div>
+        <a href="#form" class="cta"><i class="fas fa-rocket"></i> Activer mon offre privilège</a>
+    </div>
+</section>
+
+<section style="background: rgba(24, 210, 107, 0.03)">
+    <h2 class="title">Comment votre épargne fructifie-t-elle ?</h2>
+    <p class="subtitle">Une expertise institutionnelle et des supports de haute qualité au service de vos objectifs.</p>
+    <div class="grid">
+        <div class="card show"><i class="fas fa-vault"></i><h3>Fonds Datés</h3><p>Placement sur obligations d'entreprises à haut rendement sélectionnées par nos experts.</p></div>
+        <div class="card show"><i class="fas fa-percentage"></i><h3>Zéro Frais</h3><p>Aucun frais d'entrée ni de gestion. 100% de votre capital travaille dès le premier jour.</p></div>
+        <div class="card show"><i class="fas fa-handshake-angle"></i><h3>Modèle Direct</h3><p>La suppression des intermédiaires bancaires physiques nous permet de vous reverser la performance brute.</p></div>
+    </div>
+</section>
+
+<section>
+    <h2 class="title">L'excellence au service de vos projets</h2>
+    <div class="grid">
+        <div class="card"><i class="fas fa-chart-line"></i><h3>Rendement</h3><p>5,4% net annuel, capital sécurisé.</p></div>
+        <div class="card"><i class="fas fa-unlock-alt"></i><h3>Liquidité</h3><p>Votre argent reste disponible sous 30 jours.</p></div>
+        <div class="card"><i class="fas fa-user-shield"></i><h3>Sécurité</h3><p>Protection FGDR jusqu'à 100 000€.</p></div>
+    </div>
+</section>
+
+<section>
+    <h2 class="title">Simulez vos gains</h2>
+    <div class="form-container">
+        <label>Capital investi (€)</label>
+        <input type="range" min="500" max="100000" step="500" id="amount" style="accent-color:var(--green)">
+        <label>Durée de placement</label>
+        <select id="duration">
+            <option value="6">6 mois</option>
+            <option value="12" selected>12 mois</option>
+            <option value="24">24 mois</option>
+            <option value="36">36 mois</option>
+        </select>
+        <div style="text-align:left; margin: 15px 0;">
+            <p>Investissement : <strong><span id="amountLabel"></span> €</strong></p>
+            <p>Intérêts : <strong style="color:var(--green)">+ <span id="gain"></span> €</strong></p>
+            <p>Capital final : <strong><span id="total"></span> €</strong></p>
+        </div>
+        <div id="chartContainer"><canvas id="chart"></canvas></div>
+    </div>
+</section>
+
+<section style="padding: 40px 15px;">
+    <div class="referral-mini">
+        <div class="referral-text">
+            <i class="fas fa-crown" style="color: var(--green); margin-right: 12px; font-size: 1.2rem;"></i>
+            <span>
+                <strong>Rejoignez le Cercle des Ambassadeurs :</strong> 
+                Partagez l'excellence Wise Invest avec votre entourage. Pour chaque nouveau membre parrainé, nous créditons une <strong>prime de 80 €</strong> directement sur votre compte sous 48h.
+            </span>
+        </div>
+        <div class="referral-actions">
+            <span class="share-label">Partager :</span>
+            <a href="https://wa.me/?text=Découvre%20Wise%20Invest,%20le%20livret%20digital%20à%205,4%%20net/an%20garanti.%20Regarde%20ici%20:%20" target="_blank" class="share-btn wa" title="Partager sur WhatsApp">
+                <i class="fab fa-whatsapp"></i>
+            </a>
+            <a href="mailto:?subject=Conseil%20Épargne&body=Bonjour,%20je%20te%20recommande%20Wise%20Invest%20pour%20ton%20épargne.%20C'est%20une%20banque%20digitale%20avec%20un%20taux%20de%205,4%%20net.%20Voici%20leur%20site%20:%20" class="share-btn mail" title="Envoyer par Email">
+                <i class="fas fa-envelope"></i>
+            </a>
+        </div>
+    </div>
+</section>
+
+<section>
+    <h2 class="title">Questions Fréquentes</h2>
+    <div style="max-width: 800px; margin: auto;">
+        <details>
+            <summary>Mon capital est-il vraiment garanti ?</summary>
+            <div class="faq-content">Oui. En tant qu'établissement régulé, vos dépôts sont couverts par le Fonds de Garantie des Dépôts (FGDR) à hauteur de 100 000€, conformément aux réglementations bancaires européennes.</div>
+        </details>
+        <details>
+            <summary>Sous quel délai puis-je retirer mes fonds ?</summary>
+            <div class="faq-content">Afin d'optimiser le rendement de 5,4%, vos fonds sont placés sur des supports obligataires. Votre capital reste mobilisable et devient disponible sous 30 jours.</div>
+        </details>
+        <details>
+            <summary>Quelle est la fiscalité appliquée ?</summary>
+            <div class="faq-content">Les intérêts perçus sont soumis au PFU (Prélèvement Forfaitaire Unique) de 30%. Un récapitulatif fiscal (IFU) vous est envoyé chaque année.</div>
+        </details>
+    </div>
+</section>
+
+<section id="form">
+    <h2 class="title">Inscription</h2>
+    <div class="form-container">
+        <form id="leadForm" action="https://api.web3forms.com/submit" method="POST">
+            <input type="hidden" name="access_key" value="39d2a01c-47fa-4d8e-a367-608562fab0e9">
+            <input type="hidden" name="subject" value="Nouveau Lead - Wise Invest Landing Page">
+            
+            <input type="text" name="Nom Complet" placeholder="Nom complet" required>
+            <input type="email" name="Email" placeholder="Email professionnel" required>
+            <div class="input-icon">
+                <i class="fas fa-phone"></i>
+                <input type="tel" name="Telephone" id="phone" placeholder="06 ou 07..." required>
+            </div>
+            <label>Montant à investir (€)</label>
+            <input type="number" name="Montant Investissement" id="investAmount" placeholder="Ex: 1000" min="500" required>
+            <label>Avez-vous déjà un compte épargne ?</label>
+            <select name="Possede Epargne" id="hasSavings" required>
+                <option value="" disabled selected>Choisissez...</option>
+                <option value="oui">Oui</option>
+                <option value="non">Non</option>
+            </select>
+            <div id="bankContainer" style="display:none;">
+                <label>Dans quel établissement bancaire ?</label>
+                <input type="text" name="Banque Actuelle" id="bankName" placeholder="Ex: BNP, Crédit Agricole...">
+            </div>
+            <label>Avez-vous un compte dans une banque en ligne ?</label>
+            <select name="Possede Banque Ligne" id="onlineBank" required>
+                <option value="" disabled selected>Choisissez...</option>
+                <option value="oui">Oui</option>
+                <option value="non">Non</option>
+            </select>
+            <div id="onlineBankContainer" style="display:none;">
+                <label>Quelle banque en ligne ?</label>
+                <input type="text" name="Banque Ligne Actuelle" id="onlineBankName" placeholder="Ex: N26, Revolut...">
+            </div>
+            <label>Choisissez votre rendez-vous</label>
+            <input type="text" name="RDV" id="appointment" placeholder="Sélectionnez date et heure" required>
+            <label style="font-size:.85rem; text-align:left; font-weight: normal; cursor: pointer;">
+                <input type="checkbox" required style="width: auto; margin-bottom: 0;"> J’accepte d’être contacté et la politique de confidentialité.
+            </label>
+            <button type="submit" id="submitBtn">Recevoir mon offre</button>
+            <p id="formMsg" style="display:none;color:var(--green);font-weight:700; margin-top: 15px;">✔ Demande envoyée, un conseiller vous contacte sous 24h.</p>
+        </form>
+    </div>
+
+    <div class="assistance-card">
+        <i class="fas fa-headset" style="font-size: 2rem; color: var(--green);"></i>
+        <p>Besoin d'assistance ?</p>
+        <a href="tel:0743130706" class="phone-btn">07 43 13 07 06</a>
+        <p style="font-size: 0.8rem; opacity: 0.6;">Lun-Ven | 10h00 - 19h00</p>
+    </div>
+</section>
+
+<footer>
+    <p>Wise Invest Europe S.A. | Solution d’épargne digitale.<br>© 2026 Wise Invest — Tous droits réservés.</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+<script src="https://cdn.jsdelivr.net/npm/flatpickr/dist/l10n/fr.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded",()=>{
+    const annualRate = 0.054;
+    const cards=document.querySelectorAll('.card');
+    const obs=new IntersectionObserver(e=>{e.forEach(x=>x.isIntersecting && x.target.classList.add('show'));},{threshold:.2});
+    cards.forEach(c=>obs.observe(c));
+
+    const amount = document.getElementById("amount");
+    const duration = document.getElementById("duration");
+    const amountLabel = document.getElementById("amountLabel");
+    const gain = document.getElementById("gain");
+    const total = document.getElementById("total");
+    const ctx = document.getElementById('chart').getContext('2d');
+
+    let gradient = ctx.createLinearGradient(0, 0, 0, 300);
+    gradient.addColorStop(0, 'rgba(24, 210, 107, 0.4)');
+    gradient.addColorStop(1, 'rgba(24, 210, 107, 0)');
+
+    let chart = new Chart(ctx, {
+        type: 'line',
+        data: { 
+            labels: [], 
+            datasets: [{ 
+                label:'Capital', 
+                data: [], 
+                borderColor: '#18d26b', 
+                borderWidth: 3,
+                backgroundColor: gradient, 
+                fill: true, 
+                tension: 0.4,
+                pointRadius: 0,
+                pointHoverRadius: 6,
+                pointHoverBackgroundColor: '#fff',
+                pointHoverBorderColor: '#18d26b',
+                pointHoverBorderWidth: 3
+            }] 
+        },
+        options: { 
+            responsive: true, 
+            maintainAspectRatio: false, 
+            plugins: { 
+                legend: { display: false },
+                tooltip: {
+                    backgroundColor: 'rgba(0,0,0,0.8)',
+                    callbacks: { label: function(context) { return ' ' + context.parsed.y.toLocaleString() + ' €'; } }
+                }
+            }, 
+            scales: {
+                y: { grid: { color: 'rgba(255,255,255,0.05)' }, ticks: { color: 'rgba(255,255,255,0.5)' } },
+                x: { grid: { display: false }, ticks: { color: 'rgba(255,255,255,0.5)' } }
+            },
+            interaction: { intersect: false, mode: 'index' }
+        }
+    });
+
+    function calc() {
+        const capital = Number(amount.value);
+        const months = Number(duration.value);
+        let totalVal = capital * Math.pow(1+(annualRate/12), months);
+        amountLabel.textContent = capital.toLocaleString();
+        gain.textContent = Math.floor(totalVal - capital).toLocaleString();
+        total.textContent = Math.floor(totalVal).toLocaleString();
+        let labels=[], data=[];
+        for(let m=0; m<=months; m++){ 
+            labels.push(m+' mois'); 
+            data.push(Math.floor(capital * Math.pow(1+(annualRate/12), m))); 
+        }
+        chart.data.labels = labels;
+        chart.data.datasets[0].data = data;
+        chart.update();
+    }
+    amount.addEventListener("input", calc);
+    duration.addEventListener("change", calc);
+    calc();
+
+    document.getElementById("hasSavings").addEventListener("change", (e)=>{
+        document.getElementById("bankContainer").style.display = e.target.value==='oui'?'block':'none';
+    });
+    document.getElementById("onlineBank").addEventListener("change", (e)=>{
+        document.getElementById("onlineBankContainer").style.display = e.target.value==='oui'?'block':'none';
+    });
+
+    flatpickr("#appointment", { enableTime: true, dateFormat: "d-m-Y H:i", locale: "fr", minDate: "today" });
+
+    const form = document.getElementById("leadForm");
+    const btn = document.getElementById("submitBtn");
+    form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        btn.disabled = true; btn.innerText = "Envoi...";
+        
+        const formData = new FormData(form);
+        const object = Object.fromEntries(formData);
+        const json = JSON.stringify(object);
+
+        const response = await fetch(form.action, { 
+            method: 'POST', 
+            body: json, 
+            headers: { 
+                'Content-Type': 'application/json',
+                'Accept': 'application/json' 
+            }
+        });
+
+        if (response.ok) { 
+            form.reset(); 
+            btn.style.display = "none"; 
+            document.getElementById("formMsg").style.display = "block"; 
+        } else {
+            btn.disabled = false;
+            btn.innerText = "Réessayer";
+            alert("Une erreur est survenue lors de l'envoi.");
+        }
+    });
+
+    let r=0, b=0;
+    const int = setInterval(()=>{
+        if(r < 5.4){ r = Math.min(r + 0.1, 5.4); document.getElementById("rate").textContent=r.toFixed(1); }
+        if(b < 150){ b = Math.min(b + 5, 150); document.getElementById("bonus").textContent=b; }
+        if(r >= 5.4 && b >= 150) clearInterval(int);
+    }, 50);
+
+    // --- LOGIQUE SOCIAL PROOF AVANCÉE ---
+    const socialData = {
+        names: ["Marc A.", "Sophie L.", "Thomas B.", "Élodie F.", "Jean-Jacques P.", "Lucie M.", "Antoine R.", "Chloé V.", "Nicolas W.", "Léa G.", "Julien S.", "Marine D.", "Kevin O.", "Sarah H.", "Damien T.", "Inès B.", "Benoît C.", "Aurélie G.", "Stéphane L.", "Mélanie P.", "Hugo M.", "Camille R.", "Thibault J.", "Emma D.", "Sébastien V.", "Mathilde S.", "Olivier Q.", "Julie N.", "Paul W.", "Alexandra K.", "Guillaume E.", "Manon B.", "Arthur F.", "Justine L.", "Romain G.", "Clara T.", "Vincent P.", "Noémie H.", "Adrien M.", "Céline S.", "Fabien D.", "Laura V.", "Quentin C.", "Alice R.", "Xavier B.", "Émilie J.", "Yann L.", "Fanny G.", "Mickael K.", "Sonia P."],
+        amounts: [1200, 2500, 5000, 8500, 10000, 12500, 15000, 18200, 22000, 25000, 31000, 45000, 52000, 68000, 75000, 88000, 95000, 100000],
+        cities: ["Paris", "Lyon", "Marseille", "Bordeaux", "Genève", "Bruxelles", "Nantes", "Lille", "Toulouse", "Nice", "Strasbourg", "Luxembourg", "Monaco", "Montpellier", "Rennes", "Lausanne", "Namur", "Biarritz"],
+        times: ["À l'instant", "Il y a 1 min", "Il y a 2 min", "Il y a 3 min", "Il y a 5 min", "Il y a 7 min"]
+    };
+
+    function showProof() {
+        const box = document.getElementById('social-proof-box');
+        const text = document.getElementById('proof-text');
+        const avatar = document.getElementById('proof-avatar');
+        const time = document.getElementById('proof-time');
+        
+        const isInvestment = Math.random() > 0.3;
+        const randomName = socialData.names[Math.floor(Math.random() * socialData.names.length)];
+        const randomCity = socialData.cities[Math.floor(Math.random() * socialData.cities.length)];
+        const randomTime = socialData.times[Math.floor(Math.random() * socialData.times.length)];
+        
+        time.textContent = randomTime;
+
+        if (isInvestment) {
+            const amountVal = socialData.amounts[Math.floor(Math.random() * socialData.amounts.length)];
+            avatar.innerHTML = '<i class="fas fa-chart-line"></i>';
+            avatar.style.background = "var(--green)";
+            text.innerHTML = `${randomName} (${randomCity}) a investi <span style="color:var(--green)">${amountVal.toLocaleString()}€</span>`;
+        } else {
+            avatar.innerHTML = '<i class="fas fa-user-plus"></i>';
+            avatar.style.background = "#fff";
+            text.innerHTML = `${randomName} (${randomCity}) vient de rejoindre <span style="color:var(--green)">Wise Invest</span>`;
+        }
+
+        box.style.display = 'flex';
+        box.style.opacity = '1';
+        box.style.transform = 'translateY(0)';
+        
+        setTimeout(() => {
+            box.style.opacity = '0';
+            box.style.transform = 'translateY(20px)';
+            setTimeout(() => { box.style.display = 'none'; }, 500);
+        }, 6000);
+    }
+
+    setTimeout(showProof, 4000);
+    function loop() {
+        let rand = Math.round(Math.random() * (20000 - 12000)) + 12000;
+        setTimeout(() => {
+            showProof();
+            loop();
+        }, rand);
+    }
+    loop();
+});
+</script>
+</body>
+</html>
